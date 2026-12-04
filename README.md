@@ -29,3 +29,7 @@ Document Intake → Plain-language Overview → Terms Explainer → Clinician Qu
 
 ## Reliability notes
 The model can make mistakes. Outputs are drafts, not verified clinical interpretations. The app deliberately avoids fabricated citations and treatment recommendations. Add formal clinical governance, security review, audit logging, and clinician validation before any real-world deployment.
+
+## Status
+
+Version 0.1.0, prototype. Tests pass without a running model; explanations need a local Ollama model. Not medical advice and not a medical device.
