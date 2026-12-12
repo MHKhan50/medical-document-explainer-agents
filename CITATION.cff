@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Are plain-language summaries of medical evidence plain? A readability study of Cochrane abstract-summary pairs"
+abstract: "On 480 Cochrane abstract / plain-language-summary test pairs (Devaraj et al., 2021), summaries are shorter in 90% of pairs but the median Flesch-Kincaid grade falls only from 15.7 to 14.1; 27% of summaries score harder than their abstract, 99.8% sit above US grade 8 and 86% above grade 12, and readability measures separate the two with AUROC 0.75. Includes the MediBridge multi-agent medical-document explainer prototype."
+version: 0.1.0
+date-released: 2026-12-12
+type: software
+license: MIT
+repository-code: "https://github.com/MHKhan50/medical-document-explainer-agents"
+authors:
+  - family-names: Hussain
+    given-names: Muzammal
+    affiliation: "Independent researcher, Glasgow, United Kingdom"
+    orcid: "https://orcid.org/0009-0001-2570-5686"
+keywords:
+  - readability
+  - plain language
+  - Cochrane
+  - health literacy
+  - medical text simplification

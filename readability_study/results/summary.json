@@ -1,0 +1,60 @@
+{
+ "pairs": {
+  "train": 3568,
+  "validation": 411,
+  "test": 480
+ },
+ "test_split": "test",
+ "summary": {
+  "words_per_sentence": {
+   "abstract_median": 22.055555555555557,
+   "pls_median": 20.4,
+   "pls_lower_share": 0.6333333333333333
+  },
+  "polysyllable_share": {
+   "abstract_median": 0.27479834785805424,
+   "pls_median": 0.24166563773305347,
+   "pls_lower_share": 0.7666666666666667
+  },
+  "fk_grade": {
+   "abstract_median": 15.7471027523081,
+   "pls_median": 14.137354212972319,
+   "pls_lower_share": 0.73125
+  },
+  "smog_grade": {
+   "abstract_median": 17.27630686208318,
+   "pls_median": 15.758652596636725,
+   "pls_lower_share": 0.7520833333333333
+  },
+  "rare_word_share": {
+   "abstract_median": 0.08593383108618566,
+   "pls_median": 0.06521739130434782,
+   "pls_lower_share": 0.7625
+  },
+  "words": {
+   "abstract_median": 299.0,
+   "pls_median": 197.0,
+   "pls_lower_share": 0.9041666666666667
+  },
+  "pls_fk_above_8": 0.9979166666666667,
+  "abs_fk_above_8": 0.9979166666666667,
+  "pls_fk_above_10": 0.9770833333333333,
+  "abs_fk_above_10": 0.9979166666666667,
+  "pls_fk_above_12": 0.8625,
+  "abs_fk_above_12": 0.9729166666666667
+ },
+ "separability": {
+  "all measures": {
+   "auroc": 0.752170138888889,
+   "accuracy": 0.690625
+  },
+  "FK grade only": {
+   "auroc": 0.6940125868055556,
+   "accuracy": 0.6479166666666667
+  },
+  "rare-word share only": {
+   "auroc": 0.6648697916666666,
+   "accuracy": 0.6135416666666667
+  }
+ }
+}
