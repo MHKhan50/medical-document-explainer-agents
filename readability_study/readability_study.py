@@ -39,13 +39,21 @@ def load() -> dict:
     except Exception as e:  # noqa: BLE001
         print("datasets load failed, using the parquet export:", e, flush=True)
     import urllib.request
-    api = "https://huggingface.co/api/datasets/GEM/cochrane-simplification/parquet"
-    with urllib.request.urlopen(api, timeout=120) as r:
-        index = json.loads(r.read())
+    base = ("https://raw.githubusercontent.com/AshOlogn/Paragraph-level-Simplification-of-Medical-Texts/"
+            "main/data/data-1024/{}.{}")
     out = {}
-    cfg = next(iter(index.values())) if isinstance(index, dict) else index
-    for split, urls in cfg.items():
-        out[split] = pd.concat([pd.read_parquet(u) for u in urls])[["source", "target"]]
+    for split in ("train", "val", "test"):
+        try:
+            cols = {}
+            for side in ("source", "target"):
+                with urllib.request.urlopen(base.format(split, side), timeout=120) as r:
+                    cols[side] = r.read().decode("utf-8").rstrip("\n").split("\n")
+            assert len(cols["source"]) == len(cols["target"])
+            out["validation" if split == "val" else split] = pd.DataFrame(cols)
+        except Exception as e:  # noqa: BLE001
+            print("no", split, "split:", e, flush=True)
+    if not out:
+        raise SystemExit("Cochrane data could not be downloaded")
     return out
 
 
