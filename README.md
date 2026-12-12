@@ -1,5 +1,7 @@
 # MediBridge: Medical Document Explainer Agents
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25134239.svg)](https://doi.org/10.5281/zenodo.25134239)
+
 A local-first, multi-agent medical-document explainer and appointment-preparation assistant.
 
 ## What it does
