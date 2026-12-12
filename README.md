@@ -57,8 +57,9 @@ Findings:
 2. **Almost none reach the level advised for patient material.** 99.8% of summaries sit above US grade 8 and
    86% above grade 12 (university entry level).
 3. **Simple measures only partly tell the two apart.** A logistic regression on all five measures separates abstracts
-   from summaries with AUROC 0.75 on the test pairs (0.69 with the reading grade alone). This agrees with
-   Devaraj et al., who found readability heuristics weak at telling technical from lay medical text.
+   from summaries with AUROC 0.75 on the test pairs (0.69 with the reading grade alone). This fits
+   Devaraj et al., who found that a language-model measure separates technical from lay summaries better than
+   existing readability heuristics.
 4. For a medical-document explainer, "rewritten for the public" is not evidence of plain language; the output's
    own reading level should be measured and reported.
 
