@@ -71,3 +71,9 @@ notebook: `notebooks/cochrane_readability_cpu.ipynb`.
 ## Status
 
 Version 0.1.0: prototype plus a real-data readability study on Cochrane summaries. Tests pass without a running model; explanations need a local Ollama model. Not medical advice and not a medical device.
+
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
