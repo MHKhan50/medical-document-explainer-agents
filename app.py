@@ -1,4 +1,5 @@
 import streamlit as st
+
 from medibridge.core import analyze_documents, chat_available
 
 st.set_page_config(page_title="MediBridge AI", page_icon="🩺", layout="wide")
@@ -11,9 +12,12 @@ with st.sidebar:
     st.write("Ollama:", "Connected" if chat_available(model) else "Not detected")
     st.warning("Do not use this app for emergencies. Contact local emergency services.")
 st.info("Upload a report or paste text. Remove names, addresses, dates of birth and other identifiers first.")
-uploaded = st.file_uploader("Upload medical document (PDF, TXT, DOCX)", type=["pdf","txt","docx"])
+uploaded = st.file_uploader("Upload medical document (PDF, TXT, DOCX)", type=["pdf", "txt", "docx"])
 pasted = st.text_area("Or paste report text", height=180, placeholder="Paste de-identified report text here…")
-question = st.text_input("What would you like help understanding?", "Explain the main findings in plain language and list questions I can ask my clinician.")
+question = st.text_input(
+    "What would you like help understanding?",
+    "Explain the main findings in plain language and list questions I can ask my clinician.",
+)
 if st.button("Analyze safely", type="primary"):
     content = pasted.strip()
     if uploaded:
@@ -21,13 +25,17 @@ if st.button("Analyze safely", type="primary"):
             if uploaded.name.lower().endswith(".txt"):
                 content += "\n" + uploaded.getvalue().decode("utf-8", errors="replace")
             elif uploaded.name.lower().endswith(".pdf"):
-                from pypdf import PdfReader
                 import io
+
+                from pypdf import PdfReader
+
                 reader = PdfReader(io.BytesIO(uploaded.getvalue()))
                 content += "\n" + "\n".join(p.extract_text() or "" for p in reader.pages)
             else:
-                from docx import Document
                 import io
+
+                from docx import Document
+
                 doc = Document(io.BytesIO(uploaded.getvalue()))
                 content += "\n" + "\n".join(p.text for p in doc.paragraphs)
         except Exception as e:
@@ -41,6 +49,10 @@ if st.button("Analyze safely", type="primary"):
     for heading, body in result.items():
         with st.expander(heading, expanded=True):
             st.markdown(body)
-    st.download_button("Download summary (.md)", "\n\n".join(f"# {k}\n{v}" for k,v in result.items()), "medibridge_summary.md")
+    st.download_button(
+        "Download summary (.md)", "\n\n".join(f"# {k}\n{v}" for k, v in result.items()), "medibridge_summary.md"
+    )
 st.divider()
-st.caption("MediBridge AI is an educational and administrative support tool. It does not diagnose, recommend treatment, interpret results as a clinician, or replace professional care.")
+st.caption(
+    "MediBridge AI is an educational and administrative support tool. It does not diagnose, recommend treatment, interpret results as a clinician, or replace professional care."
+)

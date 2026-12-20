@@ -1,5 +1,7 @@
 # MediBridge: Medical Document Explainer Agents
 
+[![CI](https://github.com/MHKhan50/medical-document-explainer-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/medical-document-explainer-agents/actions/workflows/ci.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25134239.svg)](https://doi.org/10.5281/zenodo.25134239)
 
 A local-first, multi-agent medical-document explainer and appointment-preparation assistant.
@@ -71,6 +73,18 @@ notebook: `notebooks/cochrane_readability_cpu.ipynb`.
 ## Status
 
 Version 0.1.0: prototype plus a real-data readability study on Cochrane summaries. Tests pass without a running model; explanations need a local Ollama model. Not medical advice and not a medical device.
+
+## Development
+
+```bash
+make install   # dependencies
+make test      # unit tests
+make lint      # ruff lint and format check
+make run       # open the app at http://localhost:8501
+make docker    # build and run the container
+```
+
+Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
 ## Authors
 
