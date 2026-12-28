@@ -8,8 +8,17 @@ A local-first, multi-agent medical-document explainer and appointment-preparatio
 
 ## What it does
 - Extracts text from PDF, TXT and DOCX.
-- Uses sequential agents for plain-language overview, terminology explanation, clinician-question preparation and safety review.
+- **Masks identifiers before the model sees the text**: names, dates of birth, NHS numbers, Pakistani CNIC numbers,
+  UK and Pakistani phone numbers, emails and postcodes (clinical values stay).
+- Uses sequential agents for plain-language overview, terminology explanation, clinician-question preparation and
+  safety review, in **English, Roman Urdu or Urdu**.
+- **Checks its own output in code** (0.2.0), following this repository's readability study:
+  - measures the overview's reading grade and simplifies it once if it is above grade 8;
+  - lists any number in the explanation that is not in the document;
+  - lists wording that diagnoses, changes treatment, or says "normal" when the document does not.
+  The results appear as a "Quality checks" section in every summary.
 - Runs through a local Ollama model; no cloud LLM API is configured.
+- Web app (`streamlit run app.py`) or command line (`python -m medibridge report.pdf --lang "Roman Urdu" --out summary.md`).
 - Exports a Markdown summary.
 
 ## Safety boundary
@@ -72,7 +81,7 @@ notebook: `notebooks/cochrane_readability_cpu.ipynb`.
 
 ## Status
 
-Version 0.1.0: prototype plus a real-data readability study on Cochrane summaries. Tests pass without a running model; explanations need a local Ollama model. Not medical advice and not a medical device.
+Version 0.2.0: identifier masking, Roman Urdu and Urdu explanations, output checks (reading grade with one simplification pass, unsupported numbers, unsafe wording) and a command line, on top of the 0.1.0 prototype and the real-data readability study on Cochrane summaries. Tests pass without a running model; explanations need a local Ollama model. Not medical advice and not a medical device.
 
 ## Development
 
