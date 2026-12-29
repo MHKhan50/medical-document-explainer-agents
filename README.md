@@ -6,42 +6,7 @@
 
 A local-first, multi-agent medical-document explainer and appointment-preparation assistant.
 
-## What it does
-- Extracts text from PDF, TXT and DOCX.
-- **Masks identifiers before the model sees the text**: names, dates of birth, NHS numbers, Pakistani CNIC numbers,
-  UK and Pakistani phone numbers, emails and postcodes (clinical values stay).
-- Uses sequential agents for plain-language overview, terminology explanation, clinician-question preparation and
-  safety review, in **English, Roman Urdu or Urdu**.
-- **Checks its own output in code** (0.2.0), following this repository's readability study:
-  - measures the overview's reading grade and simplifies it once if it is above grade 8;
-  - lists any number in the explanation that is not in the document;
-  - lists wording that diagnoses, changes treatment, or says "normal" when the document does not.
-  The results appear as a "Quality checks" section in every summary.
-- Runs through a local Ollama model; no cloud LLM API is configured.
-- Web app (`streamlit run app.py`) or command line (`python -m medibridge report.pdf --lang "Roman Urdu" --out summary.md`).
-- Exports a Markdown summary.
-
-## Safety boundary
-This is **not** a diagnostic or treatment system. It must not be used to decide medication changes, interpret symptoms as a diagnosis, or delay care. A licensed clinician must interpret medical results in context. For emergencies, contact local emergency services. De-identify files before uploading; local processing does not remove the privacy risks of your own device.
-
-## Setup
-1. Install Python 3.11+ and [Ollama](https://ollama.com/).
-2. Pull a model: `ollama pull qwen2.5:7b`
-3. Create an environment and install:
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
-   pip install -r requirements.txt
-   cp .env.example .env
-   ```
-4. Start Ollama, then run `streamlit run app.py`.
-5. Tests: `pytest -q`.
-
-## Agent workflow
-Document Intake → Plain-language Overview → Terms Explainer → Clinician Question Builder → Safety Reviewer.
-
-## Reliability notes
-The model can make mistakes. Outputs are drafts, not verified clinical interpretations. The app deliberately avoids fabricated citations and treatment recommendations. Add formal clinical governance, security review, audit logging, and clinician validation before any real-world deployment.
+**Main finding (real data):** The summaries are shorter, but barely easier to read.
 
 ## Real-data study: are plain-language summaries of medical evidence actually plain?
 
@@ -79,9 +44,47 @@ Findings:
 Limits: approximate syllable counts; readability formulas ignore meaning and layout; English only. Kaggle CPU
 notebook: `notebooks/cochrane_readability_cpu.ipynb`.
 
-## Status
+## What it does
+- Extracts text from PDF, TXT and DOCX.
+- **Masks identifiers before the model sees the text**: names, dates of birth, NHS numbers, Pakistani CNIC numbers,
+  UK and Pakistani phone numbers, emails and postcodes (clinical values stay).
+- Uses sequential agents for plain-language overview, terminology explanation, clinician-question preparation and
+  safety review, in **English, Roman Urdu or Urdu**.
+- **Checks its own output in code** (0.2.0), following this repository's readability study:
+  - measures the overview's reading grade and simplifies it once if it is above grade 8;
+  - lists any number in the explanation that is not in the document;
+  - lists wording that diagnoses, changes treatment, or says "normal" when the document does not.
+  The results appear as a "Quality checks" section in every summary.
+- Runs through a local Ollama model; no cloud LLM API is configured.
+- Web app (`streamlit run app.py`) or command line (`python -m medibridge report.pdf --lang "Roman Urdu" --out summary.md`).
+- Exports a Markdown summary.
 
-Version 0.2.0: identifier masking, Roman Urdu and Urdu explanations, output checks (reading grade with one simplification pass, unsupported numbers, unsafe wording) and a command line, on top of the 0.1.0 prototype and the real-data readability study on Cochrane summaries. Tests pass without a running model; explanations need a local Ollama model. Not medical advice and not a medical device.
+## Safety boundary
+This is **not** a diagnostic or treatment system. It must not be used to decide medication changes, interpret symptoms as a diagnosis, or delay care. A licensed clinician must interpret medical results in context. For emergencies, contact local emergency services. De-identify files before uploading; local processing does not remove the privacy risks of your own device.
+
+## Setup
+1. Install Python 3.11+ and [Ollama](https://ollama.com/).
+2. Pull a model: `ollama pull qwen2.5:7b`
+3. Create an environment and install:
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+   pip install -r requirements.txt
+   cp .env.example .env
+   ```
+4. Start Ollama, then run `streamlit run app.py`.
+5. Tests: `pytest -q`.
+
+## Agent workflow
+Document Intake → Plain-language Overview → Terms Explainer → Clinician Question Builder → Safety Reviewer.
+
+## Reliability notes
+The model can make mistakes. Outputs are drafts, not verified clinical interpretations. The app deliberately avoids fabricated citations and treatment recommendations. Add formal clinical governance, security review, audit logging, and clinician validation before any real-world deployment.
+
+## Limitations
+
+- **Real-data study:** Approximate syllable counts; readability formulas ignore meaning and layout; English only.
+- **Prototype:** Explanations need a local Ollama model. Not medical advice and not a medical device.
 
 ## Development
 
