@@ -52,10 +52,18 @@ LANGUAGES = {
     "terms in English with a short Roman Urdu explanation in brackets.",
     "Urdu": "Write in simple Urdu script; keep medical terms in English with a short Urdu explanation in brackets.",
 }
+LEVELS = {
+    "simple": "Use the simplest words, as for a 12-year-old; at most five short points.",
+    "standard": "",
+    "detailed": "Give more detail for a reader who wants to understand: explain each finding and term fully, still "
+    "without diagnosing.",
+}
 TARGET_GRADE = 8.0  # patient material is usually advised at or below US grade 8
 
 
-def analyze_documents(source, question, model="qwen2.5:7b", language="English", mask_identifiers=True):
+def analyze_documents(
+    source, question, model="qwen2.5:7b", language="English", mask_identifiers=True, level="standard"
+):
     """Runs the agents on a document. Returns the sections, then "Quality checks" made in code."""
     if not source.strip():
         raise ValueError("No source text supplied.")
@@ -87,7 +95,7 @@ def analyze_documents(source, question, model="qwen2.5:7b", language="English", 
     ]
     out = {}
     context = f"USER QUESTION: {question}\n\nSOURCE DOCUMENT:\n{source}"
-    style = "\n" + LANGUAGES[language]
+    style = "\n" + LANGUAGES[language] + ("\n" + LEVELS[level] if LEVELS.get(level) else "")
     for title, prompt in stages:
         out[title] = ask(
             model, prompt + style, context + ("\n\nPREVIOUS DRAFTS:\n" + "\n\n".join(out.values()) if out else "")

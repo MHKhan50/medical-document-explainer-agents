@@ -8,6 +8,26 @@ A local-first, multi-agent medical-document explainer and appointment-preparatio
 
 **Main finding (real data):** The summaries are shorter, but barely easier to read.
 
+## Without a language model: card, reminders, diary
+
+These options work on the document itself, with no model, and repeat what it says without diagnosing.
+
+```bash
+python -m medibridge letter.pdf --card card.md --reminders medicines.ics      # add --ocr for a scanned PDF
+python -m medibridge letter.txt --card card.md --lang "Roman Urdu" --diary symptoms.csv
+python -m medibridge letter.pdf --level simple --lang Urdu                  # model explanation in three levels
+```
+
+| Part | What it does |
+|---|---|
+| Results | values written with a range, such as "HbA1c 64 mmol/mol (20-41)", marked within, above or below the range printed on the report |
+| Medicines | lines such as "Metformin 500 mg BD" with BD, TDS, PRN and the rest in plain words, and reminder times as a calendar file to check with the pharmacist |
+| Words | about 60 common medical terms explained in English and Roman Urdu |
+| Warning signs | chest pain, breathing trouble, stroke signs, serious bleeding, collapse, severe allergy or thoughts of self-harm bring a note on calling 999 or 111 (UK), 1122 (Pakistan), or Samaritans |
+| Diary | a symptom diary summed up per symptom (days, worst, average, getting better or worse) for the appointment |
+| Card | one page with results, medicines, words and space for questions, identifiers masked first |
+| Levels | simple, standard or detailed explanations from the model |
+
 ## Easy start (no terminal needed)
 
 1. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or clone it.
