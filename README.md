@@ -127,6 +127,15 @@ make docker    # build and run the container
 
 Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
+### Command line
+
+```bash
+pip install -e .
+medibridge --help
+```
+
+`medibridge` is installed as a command; the page (`app.py` or `start.command`) works as before.
+
 ## Authors
 
 **Muzammal Hussain**
