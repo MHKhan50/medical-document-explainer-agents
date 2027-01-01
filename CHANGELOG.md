@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `--labels`: the letter's medicines checked against their labels via the medical claim checker.
 - Easy phone page that reads itself aloud (`--page`), spoken audio (`--speak`) and a family summary (`--family`).
 
 All notable changes to this project, newest first.

@@ -36,9 +36,11 @@ def main(argv=None) -> int:
     ap.add_argument("--ocr", action="store_true", help="read a scanned PDF with tesseract")
     ap.add_argument("--family", action="store_true", help="a short summary for the patient's family instead")
     ap.add_argument("--page", help="also write an easy page (large text, phone, reads aloud) here, e.g. letter.html")
+    ap.add_argument("--labels", help="check the letter's medicines against their official labels (needs the "
+                    "medical claim checker, `medevidence`) and write the result here")
     ap.add_argument("--speak", help="also write the explanation as spoken audio here (Mac voice or Piper)")
     a = ap.parse_args(argv)
-    if (a.card or a.reminders or a.diary) and not a.family:
+    if (a.card or a.reminders or a.diary or a.labels) and not a.family:
         return code_only(a)
     if not chat_available(a.model):
         print("Ollama is not running. Start it and run: ollama pull " + a.model, file=sys.stderr)
@@ -75,6 +77,16 @@ def code_only(a) -> int:
         meds = docs.medicines(text)
         Path(a.reminders).write_text(docs.reminders_ics(meds, date.today()), encoding="utf-8")
         print(f"{len(meds)} medicine(s); reminders written to {a.reminders} (check the times with your pharmacist)")
+    if a.labels:
+        from . import labels
+
+        res = labels.check(docs.medicines(text))
+        if res is None:
+            print("Label check skipped: fewer than two medicines found, or `medevidence` is not installed "
+                  "(set MEDEVIDENCE_CMD to its path).")
+        else:
+            Path(a.labels).write_text(res, encoding="utf-8")
+            print(f"Label check written to {a.labels}. Not mentioned does not mean safe: ask your pharmacist.")
     if a.diary:
         for row in docs.diary_summary(Path(a.diary)):
             print(f"{row['symptom']}: {row['days']} day(s), worst {row['worst']:g}/10, {row['trend']}")

@@ -158,3 +158,9 @@ python -m medibridge letter.pdf --card card.md --page card.html             # no
 **Muzammal Hussain**
 
 Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
+
+## Medicines checked against their labels
+
+`python -m medibridge letter.pdf --labels medicines.md` finds the medicines in a letter and checks every pair
+against the official DailyMed labels through the medical claim checker (`medevidence interactions`). It quotes the
+label sentences and always ends with the pharmacist question, because "not mentioned" does not mean safe.
