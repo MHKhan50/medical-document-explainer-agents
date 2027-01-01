@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- MCP server (`medibridge-mcp`): the agent's commands as tools for other agents and MCP clients.
 - `--physio`: a physio SOAP note as a home-exercise sheet for the patient.
 - `--labels`: the letter's medicines checked against their labels via the medical claim checker.
 - Easy phone page that reads itself aloud (`--page`), spoken audio (`--speak`) and a family summary (`--family`).
