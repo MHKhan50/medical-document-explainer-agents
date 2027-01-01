@@ -36,10 +36,22 @@ def main(argv=None) -> int:
     ap.add_argument("--ocr", action="store_true", help="read a scanned PDF with tesseract")
     ap.add_argument("--family", action="store_true", help="a short summary for the patient's family instead")
     ap.add_argument("--page", help="also write an easy page (large text, phone, reads aloud) here, e.g. letter.html")
+    ap.add_argument("--physio", help="the file is a physio SOAP note (e.g. from MeetPhysio): write a home-exercise "
+                    "sheet for the patient here (no model needed)")
+    ap.add_argument("--clinic", default="the clinic")
     ap.add_argument("--labels", help="check the letter's medicines against their official labels (needs the "
                     "medical claim checker, `medevidence`) and write the result here")
     ap.add_argument("--speak", help="also write the explanation as spoken audio here (Mac voice or Piper)")
     a = ap.parse_args(argv)
+    if a.physio:
+        from . import physio
+
+        lang = "ur-roman" if a.lang == "Roman Urdu" else "en"
+        sheet = physio.sheet(read(Path(a.file)), lang, a.clinic)
+        Path(a.physio).write_text(sheet, encoding="utf-8")
+        print(f"Home-exercise sheet written to {a.physio}")
+        _extras(a, sheet, "")
+        return 0
     if (a.card or a.reminders or a.diary or a.labels) and not a.family:
         return code_only(a)
     if not chat_available(a.model):

@@ -164,3 +164,10 @@ Software engineer, data scientist and AI researcher based in Glasgow, United Kin
 `python -m medibridge letter.pdf --labels medicines.md` finds the medicines in a letter and checks every pair
 against the official DailyMed labels through the medical claim checker (`medevidence interactions`). It quotes the
 label sentences and always ends with the pharmacist question, because "not mentioned" does not mean safe.
+
+## Physio notes as a home-exercise sheet
+
+`python -m medibridge note.txt --physio sheet.md --clinic "MeetPhysio"` turns a SOAP note (as MeetPhysio writes
+them) into a sheet for the patient: what the physio found, each exercise with sets, repetitions, hold and how often,
+other advice, and when to stop and call the clinic. Shorthand (HEP, ROM, SLR, BD, x5/7) is spelled out. Add
+`--lang "Roman Urdu"`, `--page` or `--speak` as for letters. Try `examples/physio_note.txt`.
