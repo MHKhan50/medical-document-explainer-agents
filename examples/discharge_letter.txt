@@ -1,0 +1,10 @@
+FICTIONAL EXAMPLE - not a real patient
+
+Riverside General Hospital - Discharge summary
+Patient: A. Example   Date of discharge: 14 May 2026
+
+Diagnosis: Community-acquired pneumonia (right lower lobe). Type 2 diabetes mellitus, HbA1c 64 mmol/mol.
+Treatment: IV co-amoxiclav for 48 hours, then oral amoxicillin 500 mg three times daily for 5 more days.
+Medication changes: Metformin continued at 1 g twice daily. Started atorvastatin 20 mg once daily at night.
+Follow-up: GP review in 1 week. Repeat chest X-ray in 6 weeks to confirm resolution.
+Return if: breathlessness worsens, temperature above 38 C for more than 2 days, or chest pain.
