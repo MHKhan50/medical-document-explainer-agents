@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Easy phone page that reads itself aloud (`--page`), spoken audio (`--speak`) and a family summary (`--family`).
+
 All notable changes to this project, newest first.
 
 ## 2026-12-30

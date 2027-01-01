@@ -136,6 +136,23 @@ medibridge --help
 
 `medibridge` is installed as a command; the page (`app.py` or `start.command`) works as before.
 
+## Taking it home: easy page, audio, family summary
+
+```bash
+python -m medibridge letter.pdf --lang "Roman Urdu" --page letter.html      # large-text page for a phone
+python -m medibridge letter.pdf --family --page family.html                 # short summary for the family
+python -m medibridge letter.pdf --speak letter                              # spoken audio (Mac voice or Piper)
+python -m medibridge letter.pdf --card card.md --page card.html             # no model needed
+```
+
+- **Easy page:** one self-contained HTML file with large text, high contrast and big buttons. **Read aloud** uses
+  the phone's own voice, and **Print** gives a paper copy. Urgent warning signs are shown in red at the top, and
+  Urdu pages run right to left. It needs no internet.
+- **Family summary (`--family`):** what happened, what to do at home, which warning signs need A&E or an urgent call,
+  and the next appointment. It includes only what the letter says.
+
+<img src="docs/images/easy_page_phone.png" alt="The easy page on a phone" width="300">
+
 ## Authors
 
 **Muzammal Hussain**

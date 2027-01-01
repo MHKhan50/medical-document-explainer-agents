@@ -34,15 +34,22 @@ def main(argv=None) -> int:
     ap.add_argument("--reminders", help="write medicine reminders as a calendar file (.ics) here (no model needed)")
     ap.add_argument("--diary", help="symptom diary CSV (date, symptom, severity) to summarise for the appointment")
     ap.add_argument("--ocr", action="store_true", help="read a scanned PDF with tesseract")
+    ap.add_argument("--family", action="store_true", help="a short summary for the patient's family instead")
+    ap.add_argument("--page", help="also write an easy page (large text, phone, reads aloud) here, e.g. letter.html")
+    ap.add_argument("--speak", help="also write the explanation as spoken audio here (Mac voice or Piper)")
     a = ap.parse_args(argv)
-    if a.card or a.reminders or a.diary:
+    if (a.card or a.reminders or a.diary) and not a.family:
         return code_only(a)
     if not chat_available(a.model):
         print("Ollama is not running. Start it and run: ollama pull " + a.model, file=sys.stderr)
         return 2
     text = docs.ocr_pdf(Path(a.file)) if a.ocr else read(Path(a.file))
-    result = analyze_documents(text, a.question, a.model, a.lang, level=a.level)
+    from . import access
+
+    question = access.FAMILY_QUESTION if a.family else a.question
+    result = analyze_documents(text, question, a.model, a.lang, level=a.level)
     md = "\n\n".join(f"# {k}\n{v}" for k, v in result.items())
+    _extras(a, md, text)
     if a.out:
         Path(a.out).write_text(md, encoding="utf-8")
         print(f"Written to {a.out}")
@@ -60,8 +67,10 @@ def code_only(a) -> int:
     text, _ = deidentify(text)
     lang = "ur-roman" if a.lang == "Roman Urdu" else "en"
     if a.card:
-        Path(a.card).write_text(docs.card(text, lang=lang), encoding="utf-8")
+        card = docs.card(text, lang=lang)
+        Path(a.card).write_text(card, encoding="utf-8")
         print(f"Card written to {a.card}")
+        _extras(a, card, text)
     if a.reminders:
         meds = docs.medicines(text)
         Path(a.reminders).write_text(docs.reminders_ics(meds, date.today()), encoding="utf-8")
@@ -73,6 +82,19 @@ def code_only(a) -> int:
     if note:
         print(note)
     return 0
+
+
+def _extras(a, md: str, text: str) -> None:
+    from . import access
+
+    urgent = docs.urgent_note(text, "ur-roman" if a.lang == "Roman Urdu" else "en") or ""
+    if getattr(a, "page", None):
+        title = "For the family" if getattr(a, "family", False) else "Your letter, explained"
+        Path(a.page).write_text(access.easy_page(md, title, a.lang, urgent), encoding="utf-8")
+        print(f"Easy page written to {a.page}: open it on a phone")
+    if getattr(a, "speak", None):
+        out = access.speak_to_file(md, Path(a.speak))
+        print(f"Audio written to {out}")
 
 
 if __name__ == "__main__":
